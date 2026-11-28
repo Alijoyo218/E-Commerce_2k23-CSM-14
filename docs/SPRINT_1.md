@@ -1,8 +1,6 @@
-# Sprint 1: System Architecture & Scope Definition
+# Sprint 1: System Architecture & Scope Definition — StrideVault (Footwear E-Commerce)
 
 **Course:** E-Commerce  
-**Name**: Ali Joyo
-**Roll No.**: 2K23/CSM/14
 **Submission Platform:** GitHub Repository (`/docs/SPRINT_1.md`)  
 **Format:** Markdown Document with Architectural Diagrams  
 
@@ -10,83 +8,112 @@
 
 ## 1. Introduction
 
-Sprint 1 initiates the architectural planning and domain modeling phase of the E-Commerce Software Development Life Cycle (SDLC) project. Prior to software implementation, system engineers and architects must formally define the target demographic, functional scope, underlying data structures, and technological frameworks.
+Sprint 1 initiates the architectural planning and domain modeling phase of the **StrideVault** E-Commerce Software Development Life Cycle (SDLC) project. Prior to software implementation, system engineers and architects must formally define the target demographic, functional scope, underlying data structures, and technological frameworks.
 
-The objective of this sprint is to establish the baseline system architecture and define the operational boundaries of the application.
+The objective of this sprint is to establish the baseline system architecture and define the operational boundaries of an online footwear retail platform.
 
 ---
 
 ## 2. Project Deliverables
 
-Teams must submit a structured Markdown document in their assigned GitHub repository containing the following four required sections:
-* **Target Audience & Market Focus:** User persona, core problem statement, and domain scope.
-* **MVP Feature Scope Matrix:** Prioritized functional specification of core user workflows.
+This structured Markdown document fulfills the four required architectural deliverables:
+
+* **Target Audience & Market Focus:** User persona, core problem statement, and domain scope for the footwear industry.
+* **MVP Feature Scope Matrix:** Prioritized functional specification of core user workflows (including size/variant selection).
 * **Tech Stack Selection & Justification:** Technical rationale for selected software frameworks and infrastructure.
-* **Entity-Relationship Diagram (ERD):** Relational database schema design and data modeling specifications.
+* **Entity-Relationship Diagram (ERD):** Relational database schema design handling footwear SKUs, sizes, inventory, and orders.
 
 ---
 
 ## 3. Specification Requirements
 
 ### Section 1: Target Audience & Market Focus
-* **Primary Persona:** *[Define the representative user demographic for the platform (e.g., enterprise clients, small business owners, retail consumers).]*
-* **Core Pain Point:** *[State the explicit operational or functional problem the platform addresses.]*
-* **Domain Scope:** *[Identify the specific vertical market served (e.g., Consumer Electronics, Apparel, Digital Assets, Food Services).]*
+
+* **Primary Persona:** Retail footwear consumers aged 18–40 (sneaker enthusiasts, runners, and everyday casual buyers) who shop online via desktop and mobile browsers and value fast filtering by shoe size, brand, and style.
+* **Core Pain Point:** Online shoe shoppers frequently experience frustration with fragmented size availability, unclear fit specifications, and slow checkout processes that result in high-demand sizes selling out mid-transaction.
+* **Domain Scope:** Footwear & Apparel Retail (Athletic sneakers, casual lifestyle shoes, formal footwear, and running gear).
+
+---
 
 ### Section 2: Minimum Viable Product (MVP) Feature Scope
-*Specify four to six primary user workflows comprising the Minimum Viable Product (MVP). The defined scope must be feasible within the constraints of the academic semester.*
+
+The following six primary user workflows define the Minimum Viable Product (MVP), scoped for completion within a single academic semester:
 
 | Category | Feature Name | Description | Priority |
 | :--- | :--- | :--- | :--- |
-| **Authentication** | User Registration & Authentication | Password hashing and JWT-based authentication mechanism. | High (MVP) |
-| **Catalog** | Product List & Search | Product browsing interface with taxonomy-based filtering. | High (MVP) |
-| **Cart** | Cart Management | State persistent cart management (item addition, modification, and deletion). | High (MVP) |
-| **Checkout** | Order Processing | Mock or Stripe payment gateway integration and order object instantiation. | High (MVP) |
-| **Admin** | Inventory Control | Administrative CRUD operations for product inventory. | Medium |
+| **Authentication** | User Registration & Authentication | Secure user signup/login using bcrypt password hashing and stateless JWT-based session management. | High (MVP) |
+| **Catalog** | Footwear Catalog & Multi-Faceted Search | Browsing interface supporting filtering by category (Running, Casual, Formal), brand, price range, and US/UK shoe size. | High (MVP) |
+| **Product Detail** | Size & Variant Selection | Interactive product view displaying real-time stock levels per shoe size and colorway before cart addition. | High (MVP) |
+| **Cart** | Persistent Cart Management | State-persistent shopping cart allowing authenticated and guest users to add, update quantities, or remove specific shoe sizes. | High (MVP) |
+| **Checkout** | Order Processing & Payment | Stripe test-mode payment gateway integration, shipping address capture, atomic stock deduction, and order instantiation. | High (MVP) |
+| **Admin** | Inventory & SKU Control | Administrative CRUD dashboard for managing shoe listings, uploading product imagery, and updating size-specific stock counts. | Medium |
+
+---
 
 ### Section 3: Tech Stack Selection & Justification
-*Detail the proposed technology stack and provide a technical justification (2-3 sentences) evaluating the selected tools against viable alternatives.*
 
-* **Frontend Framework:** *(e.g., React, Next.js, Vue.js)*  
-  * **Justification:** *[Architectural rationale for framework selection.]*
-* **Backend Infrastructure:** *(e.g., Django, FastAPI, Node.js/Express, Spring Boot)*  
-  * **Justification:** *[Evaluation of performance, scalability, and ecosystem support.]*
-* **Database Management System:** *(e.g., PostgreSQL, MySQL, MongoDB)*  
-  * **Justification:** *[Analysis of data integrity, schema requirements, and relational vs. non-relational trade-offs.]*
-* **Caching & Asynchronous Processing (Optional):** *(e.g., Redis, Celery)*  
-  * **Justification:** *[Application to session persistence or background task execution.]*
+* **Frontend Framework:** **Next.js (React + TypeScript + Tailwind CSS)**
+  * **Justification:** Next.js provides hybrid Server-Side Rendering (SSR) and Static Site Generation (SSG), which drastically improves initial page load speeds and Search Engine Optimization (SEO) for public shoe catalog pages compared to a pure client-side Single Page Application (SPA) like standard Vite/React. TypeScript ensures type safety across complex product variant objects (sizes, colors, prices).
+
+* **Backend Infrastructure:** **FastAPI / Python (and Node.js)**
+  * **Justification:** FastAPI provides asynchronous high-performance request handling, automatic OpenAPI/Swagger interactive documentation, and native schema validation with Pydantic v2. This ensures type safety for footwear variant matrices (e.g., shoe sizes, widths, and colorways) and eliminates serialization errors.
+
+* **Database Management System:** **PostgreSQL (Production) & SQLite (Local Development/Testing)**
+  * **Justification:** Footwear e-commerce requires strict ACID compliance to prevent race conditions and overselling when multiple users purchase the last pair of a specific shoe size simultaneously. Relational SQL enforces foreign key integrity, column-level CHECK constraints (preventing negative inventory or negative prices), and unique SKU code constraints.
+
+* **Caching & Asynchronous Processing (Optional):** **Redis**
+  * **Justification:** Redis provides sub-millisecond in-memory caching for frequently queried catalog filters (e.g., trending sneakers) and temporary shopping cart state, offloading repetitive read queries from the database during high-traffic product drops.
+
+---
 
 ### Section 4: Entity-Relationship Diagram (ERD)
-*Formulate a relational database schema for the application domain incorporating Users, Products, Categories, Orders, Order_Items, and Cart / Cart_Items with explicit PKs, FKs, cardinalities, and SQL-compliant data types.*
+
+The relational database schema below models the footwear domain. To accurately track inventory by shoe size and color, `PRODUCT_VARIANTS` is introduced alongside the core required entities (`USERS`, `CATEGORIES`, `PRODUCTS`, `CART`, `CART_ITEMS`, `ORDERS`, `ORDER_ITEMS`).
 
 ```mermaid
 erDiagram
     USERS ||--o{ ORDERS : places
     USERS ||--|| CART : owns
-    CART ||--o{ CART_ITEMS : contains
-    PRODUCTS ||--o{ CART_ITEMS : added_to
-    ORDERS ||--|{ ORDER_ITEMS : contains
-    PRODUCTS ||--o{ ORDER_ITEMS : ordered_in
     CATEGORIES ||--o{ PRODUCTS : categorizes
+    PRODUCTS ||--|{ PRODUCT_VARIANTS : has_sizes
+    CART ||--o{ CART_ITEMS : contains
+    PRODUCT_VARIANTS ||--o{ CART_ITEMS : added_to
+    ORDERS ||--|{ ORDER_ITEMS : contains
+    PRODUCT_VARIANTS ||--o{ ORDER_ITEMS : ordered_in
 
     USERS {
         int id PK
+        varchar full_name
         varchar email
         varchar password_hash
+        varchar role
         timestamp created_at
     }
 
     CATEGORIES {
         int id PK
         varchar name
+        varchar slug
         varchar description
     }
 
     PRODUCTS {
         int id PK
         int category_id FK
+        varchar brand
         varchar name
-        decimal price
+        text description
+        decimal base_price
+        varchar image_url
+        timestamp created_at
+    }
+
+    PRODUCT_VARIANTS {
+        int id PK
+        int product_id FK
+        varchar sku
+        decimal shoe_size
+        varchar color
         int stock_quantity
     }
 
@@ -99,7 +126,7 @@ erDiagram
     CART_ITEMS {
         int id PK
         int cart_id FK
-        int product_id FK
+        int variant_id FK
         int quantity
     }
 
@@ -108,17 +135,26 @@ erDiagram
         int user_id FK
         decimal total_amount
         varchar status
+        text shipping_address
+        varchar payment_intent_id
         timestamp created_at
     }
 
     ORDER_ITEMS {
         int id PK
         int order_id FK
-        int product_id FK
+        int variant_id FK
         int quantity
         decimal unit_price
     }
 ```
+
+#### Schema Highlights & Cardinality Rules
+1. **Users to Orders (`1:N`):** One registered customer can place multiple historical orders.
+2. **Users to Cart (`1:1`):** Each user maintains one active persistent shopping cart.
+3. **Categories to Products (`1:N`):** Categories (e.g., *Running*, *Sneakers*, *Boots*) group multiple shoe models.
+4. **Products to Product_Variants (`1:N`):** A base shoe model (e.g., *Air Runner Pro*) maps to multiple specific SKUs differentiated by `shoe_size` and `color` so stock is tracked accurately per size.
+5. **Orders to Order_Items (`1:N`):** Each order contains one or more line items storing the frozen `unit_price` at the time of checkout.
 
 ---
 
@@ -126,16 +162,16 @@ erDiagram
 
 1. Initialize a dedicated GitHub repository for the project team.
 2. Grant administrative/collaborator permissions to the course instructor and assigned teaching assistant.
-3. Commit the `SPRINT_1.md` specification document and associated image assets to the primary branch (`/docs/SPRINT_1.md`).
+3. Commit this `SPRINT_1.md` specification document to `/docs/SPRINT_1.md` on the primary branch.
 4. Submit the repository URL to the Learning Management System (LMS) prior to the published deadline.
 
 ---
 
-## 5. Evaluation Criteria
+## 5. Evaluation Criteria Alignment
 
-| Criterion | Weight | Evaluation Scope |
+| Criterion | Weight | Implementation Coverage in This Document |
 | :--- | :--- | :--- |
-| **Architecture Clarity** | 30% | Alignment of tech stack with problem constraints and validity of engineering trade-offs. |
-| **ERD Completeness & Validity** | 40% | Accuracy of key constraints, relation mappings, cardinality specifications, and data normalization. |
-| **Scope Feasibility** | 20% | Practical viability and bounding of the defined MVP scope within the project timeline. |
-| **Documentation Quality** | 10% | Adherence to Markdown formatting standards, structure clarity, and version control hygiene. |
+| **Architecture Clarity** | 30% | Justifies Next.js, Node/Express, PostgreSQL, and Redis specifically for footwear SEO, variant typing, and ACID stock locking. |
+| **ERD Completeness & Validity** | 40% | Defines PKs, FKs, SQL data types, cardinalities, and normalizes shoe sizes/SKUs via `PRODUCT_VARIANTS`. |
+| **Scope Feasibility** | 20% | Bounds MVP to 6 core workflows achievable within a single semester. |
+| **Documentation Quality** | 10% | Structured cleanly in GitHub-flavored Markdown with native Mermaid.js diagram syntax. |
